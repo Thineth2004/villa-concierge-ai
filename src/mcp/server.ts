@@ -8,11 +8,11 @@ import path from "node:path";
 // 1. Hotel menu (our trusted source of prices)
 const menu = [
   
-  { id: "chicken-burger", name: "Chicken Burger", price: 1200 },
-  { id: "cheese-pizza", name: "Cheese Pizza", price: 1800 },
-  { id: "fried-rice", name: "Fried Rice", price: 1000 },
-  { id: "orange-juice", name: "Orange Juice", price: 400 },
-  { id: "coffee", name: "Coffee", price: 300 }
+  { id: "FI-001", name: "Chicken Burger", price: 1200, currency: "LKR", },
+  { id: "FI-002", name: "Cheese Pizza", price: 1800, currency: "LKR", },
+  { id: "FI-003", name: "Fried Rice", price: 1000, currency: "LKR", },
+  { id: "FI-004", name: "Orange Juice", price: 400, currency: "LKR", },
+  { id: "FI-005", name: "Coffee", price: 300, currency: "LKR", }
 ];
 
 // 2. Order storage location
@@ -53,11 +53,13 @@ server.registerTool(
     inputSchema: z.object({})
   },
   async () => {
+    const publicMenu = menu.map(({ id: _ignoredId, ...rest }) => rest);
+
     return {
       content: [
         {
           type: "text",
-          text: JSON.stringify(menu)
+          text: JSON.stringify(publicMenu)
         }
       ]
     };

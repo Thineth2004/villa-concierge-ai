@@ -33,14 +33,13 @@ confirmed orders for hotel staff.
 
 Currently under development.
 
-## Planned Features
+## Features
 
-- AI-powered food ordering
-- Menu retrieval through MCP tools
-- Automatic order total calculation
-- Customer order confirmation
-- Order storage
-- Staff notifications through n8n
+- Natural-language food ordering with Google Gemini
+- MCP-based menu retrieval and order calculations
+- Backend-validated order submission
+- JSON-based order persistence
+- Explicit customer confirmation requirement
 
 ## Installation
 
