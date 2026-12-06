@@ -1,0 +1,270 @@
+
+/* ------------------------------
+   Global styles
+------------------------------ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f3ed;
+    color: #24352d;
+    min-height: 100vh;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* ------------------------------
+   Main application
+------------------------------ */
+
+.app-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 24px;
+}
+
+/* ------------------------------
+   Header
+------------------------------ */
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    padding: 22px 28px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 20px rgba(30, 50, 40, 0.05);
+}
+
+.brand h1 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    color: #234b39;
+}
+
+.brand p {
+    color: #7c8980;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.status {
+    background: #e7f3e9;
+    color: #287346;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ------------------------------
+   Chat and order layout
+------------------------------ */
+
+.chat-container {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 24px;
+    align-items: stretch;
+}
+
+.chat-section,
+.order-section {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(30, 50, 40, 0.05);
+}
+
+.chat-section {
+    display: flex;
+    flex-direction: column;
+    min-height: 650px;
+    padding: 24px;
+}
+
+/* ------------------------------
+   Chat messages
+------------------------------ */
+
+.chat-messages {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding-bottom: 24px;
+    overflow-y: auto;
+}
+
+.message {
+    display: flex;
+    max-width: 80%;
+}
+
+.assistant-message {
+    align-self: flex-start;
+}
+
+.guest-message {
+    align-self: flex-end;
+}
+
+.message-content {
+    padding: 14px 18px;
+    border-radius: 14px;
+    line-height: 1.6;
+    font-size: 14px;
+    white-space: pre-wrap;
+}
+
+.assistant-message .message-content {
+    background: #f0f3ef;
+    color: #34483b;
+    border-bottom-left-radius: 4px;
+}
+
+.guest-message .message-content {
+    background: #28543f;
+    color: #ffffff;
+    border-bottom-right-radius: 4px;
+}
+
+/* ------------------------------
+   Chat input
+------------------------------ */
+
+.chat-input-form {
+    display: flex;
+    gap: 12px;
+    border-top: 1px solid #edf0ec;
+    padding-top: 20px;
+}
+
+.chat-input-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 16px;
+    border: 1px solid #dfe5df;
+    border-radius: 10px;
+    outline: none;
+    font-size: 14px;
+}
+
+.chat-input-form input:focus {
+    border-color: #28543f;
+}
+
+.chat-input-form button {
+    padding: 0 24px;
+    border: none;
+    border-radius: 10px;
+    background: #28543f;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.chat-input-form button:hover {
+    background: #1d4030;
+}
+
+/* ------------------------------
+   Order summary
+------------------------------ */
+
+.order-section {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.order-section h2 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    color: #234b39;
+    margin-bottom: 22px;
+}
+
+#orderSummary {
+    flex: 1;
+    color: #7c8980;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+#confirmButton {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: #28543f;
+    color: #ffffff;
+    font-weight: 600;
+    margin-top: 20px;
+}
+
+#confirmButton:disabled {
+    background: #b8c3ba;
+    cursor: not-allowed;
+}
+
+#confirmButton:not(:disabled):hover {
+    background: #1d4030;
+}
+
+/* ------------------------------
+   Responsive layout
+------------------------------ */
+
+@media (max-width: 800px) {
+    .chat-container {
+        grid-template-columns: 1fr;
+    }
+
+    .chat-section {
+        min-height: 550px;
+    }
+
+    .order-section {
+        min-height: 250px;
+    }
+}
+
+@media (max-width: 480px) {
+    .app-container {
+        padding: 14px;
+    }
+
+    .app-header {
+        padding: 18px;
+    }
+
+    .brand h1 {
+        font-size: 23px;
+    }
+
+    .chat-section,
+    .order-section {
+        padding: 18px;
+    }
+
+    .message {
+        max-width: 95%;
+    }
+
+    .chat-input-form button {
+        padding: 0 16px;
+    }
+}

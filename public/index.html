@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="VillaConcierge AI - Your personal hotel assistant.">
+    <title>VillaConcierge AI</title>
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Header -->
+        <header class="app-header">
+            <div class="brand">
+                <h1>VillaConcierge</h1>
+                <p>Your personal hotel assistant</p>
+            </div>
+
+            <span class="status">Online</span>
+        </header>
+
+        <!-- Main Chat Area -->
+        <main class="chat-container">
+
+            <section class="chat-section">
+
+                <div class="chat-messages" id="chatMessages">
+
+                    <div class="message assistant-message">
+                        <div class="message-content">
+                            Hello! Welcome to VillaConcierge.
+                            How may I assist you today?
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Message Input -->
+                <form class="chat-input-form" id="chatForm">
+
+                    <input
+                        type="text"
+                        id="messageInput"
+                        placeholder="Ask me anything or place an order..."
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button type="submit" id="sendButton">
+                        Send
+                    </button>
+
+                </form>
+
+            </section>
+
+            <!-- Order Summary -->
+            <aside class="order-section">
+
+                <h2>Your Order</h2>
+
+                <div id="orderSummary">
+                    <p>No active order yet.</p>
+                </div>
+
+                <button
+                    id="confirmButton"
+                    type="button"
+                    disabled
+                >
+                    Confirm Order
+                </button>
+
+            </aside>
+
+        </main>
+
+    </div>
+    
+    <script src="/script.js"></script>
+</body>
+</html>
