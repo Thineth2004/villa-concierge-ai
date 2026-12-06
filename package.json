@@ -13,7 +13,8 @@
     "typecheck": "tsc --noEmit",
     "test:mcp": "tsx src/mcp/client-test.ts",
     "test:gemini": "tsx src/agent/gemini-agent.ts",
-    "test:order": "tsx src/mcp/order-test.ts"
+    "test:order": "tsx src/mcp/order-test.ts",
+    "test:confirmation": "tsx src/agent/confirmation-test.ts"
   },
   "keywords": [],
   "author": "",

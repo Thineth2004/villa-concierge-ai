@@ -44,5 +44,28 @@
     "currency": "LKR",
     "status": "Pending",
     "createdAt": "2026-12-06T09:39:45.095Z"
+  },
+  {
+    "id": "ORD-1796550862322",
+    "customerName": "Test Guest",
+    "roomNumber": "101",
+    "items": [
+      {
+        "name": "Chicken Burger",
+        "quantity": 2,
+        "unitPrice": 1200,
+        "subtotal": 2400
+      },
+      {
+        "name": "Orange Juice",
+        "quantity": 1,
+        "unitPrice": 400,
+        "subtotal": 400
+      }
+    ],
+    "total": 2800,
+    "currency": "LKR",
+    "status": "Pending",
+    "createdAt": "2026-12-06T09:54:22.322Z"
   }
 ]

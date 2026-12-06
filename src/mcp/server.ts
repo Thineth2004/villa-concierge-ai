@@ -53,7 +53,7 @@ server.registerTool(
     inputSchema: z.object({})
   },
   async () => {
-    const publicMenu = menu.map(({ id: _ignoredId, ...rest }) => rest);
+    const publicMenu = menu;
 
     return {
       content: [
