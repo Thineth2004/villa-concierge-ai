@@ -1,11 +1,5 @@
-import {
-  readFile,
-  writeFile,
-  mkdir,
-} from "node:fs/promises";
-
-import path from "node:path";
 import { randomUUID } from "node:crypto";
+import { pool } from "../database/database.js";
 
 // 1. Trusted hotel menu
 export const menu = [
@@ -51,10 +45,6 @@ const pendingOrders = new Map<string, PendingOrder>();
 
 const PENDING_ORDER_EXPIRY = 10 * 60 * 1000;
 
-// 2. Order storage
-const dataDirectory = path.resolve("data");
-const ordersFile = path.join(dataDirectory, "orders.json");
-
 // 3. Calculate order total
 export function calculateOrder(items: OrderItemInput[]) {
   let total = 0;
@@ -95,13 +85,16 @@ export function calculateOrder(items: OrderItemInput[]) {
 }
 
 // 4. Save confirmed order
+
 export async function submitOrder(
   customerName: string,
   roomNumber: string,
   items: OrderItemInput[]
 ) {
+  // Recalculate prices using our trusted menu.
   const calculation = calculateOrder(items);
 
+  // Create the order record.
   const order: OrderRecord = {
     id: `ORD-${randomUUID()}`,
     customerName,
@@ -113,32 +106,37 @@ export async function submitOrder(
     createdAt: new Date().toISOString(),
   };
 
-  await mkdir(dataDirectory, { recursive: true });
-
-  let orders: OrderRecord[] = [];
-
-  try {
-    const existingData = await readFile(ordersFile, "utf-8");
-    orders = JSON.parse(existingData) as OrderRecord[];
-
-    if (!Array.isArray(orders)) {
-      throw new Error("Order storage must contain a JSON array");
-    }
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code !== "ENOENT") {
-      throw error;
-    }
-  }
-
-  orders.push(order);
-
-  await writeFile(
-    ordersFile,
-    JSON.stringify(orders, null, 2)
+  // Save the order in Neon PostgreSQL.
+  await pool.query(
+    `
+      INSERT INTO orders (
+        id,
+        customer_name,
+        room_number,
+        items,
+        total,
+        currency,
+        status,
+        created_at
+      )
+      VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+    `,
+    [
+      order.id,
+      order.customerName,
+      order.roomNumber,
+      JSON.stringify(order.items),
+      order.total,
+      order.currency,
+      order.status,
+      order.createdAt,
+    ]
   );
 
+  // Return the saved order.
   return order;
 }
+
 
 // 5. Prepare an order without saving it
 export function prepareOrder(

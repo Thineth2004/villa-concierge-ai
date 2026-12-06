@@ -285,11 +285,11 @@ async function startServer() {
     // Connect Gemini agent to MCP before accepting requests
     await initializeAgentService();
 
-    app.listen(PORT, () => {
-      console.log(
-        `VillaConcierge API running at http://localhost:${PORT}`
-      );
-    });
+  app.listen(PORT, "0.0.0.0", () => {
+    console.log(
+      `VillaConcierge API running on port ${PORT}`
+    );
+  });
 
   } catch (error) {
     console.error("Failed to start VillaConcierge:", error);
